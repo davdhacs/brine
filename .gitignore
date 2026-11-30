@@ -2,3 +2,5 @@
 bin/
 observe/shim/*.dylib
 *.test
+.collector-rb/
+.collector-rb.sh

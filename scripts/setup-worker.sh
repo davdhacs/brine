@@ -18,12 +18,12 @@ set -euo pipefail
 
 BRINE_HOME="${BRINE_HOME:-$HOME/brine-worker}"
 PORT="${PORT:-8081}"
-ACCOUNT="${BRINE_AZURE_ACCOUNT:-cigocache}"
-CONTAINER="${BRINE_GOCACHE_CONTAINER:-cimemo-test}"
+ACCOUNT="${BRINE_AZURE_ACCOUNT:?set BRINE_AZURE_ACCOUNT}"
+CONTAINER="${BRINE_GOCACHE_CONTAINER:?set BRINE_GOCACHE_CONTAINER}"
 # SPN with Storage Blob Data Contributor on the account (group
 # acs-ci-gocache-users membership also works via user tokens, but SPN
 # credentials don't expire hourly — the right choice for a server).
-CLIENT_ID="${AZURE_CLIENT_ID:-00000000-0000-0000-0000-000000000000}"
+CLIENT_ID="${AZURE_CLIENT_ID:?set AZURE_CLIENT_ID (the worker SPN)}"
 
 say() { printf '\033[1;34m[worker-setup]\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31m[worker-setup]\033[0m %s\n' "$*" >&2; exit 1; }

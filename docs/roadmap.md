@@ -116,7 +116,7 @@ Status legend: [x] done+validated, [~] in progress, [ ] next up.
 
 ## Infrastructure
 
-- [~] tone worker (192.168.1.135:8081, no sshd — everything via
+- [~] tone worker (LAN address in local notes, no sshd — everything via
   /execute dispatches, base64-encode scripts to avoid quoting bugs).
   SPN secret invalid (AADSTS7000215); bridged with mac-minted user
   token (hourly expiry). Durable fix: SPN secret VALUE in worker.env.

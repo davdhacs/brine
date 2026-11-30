@@ -22,8 +22,8 @@ REPO_URL="${REPO_URL:-https://github.com/prometheus/prometheus}"
 BUILD_CMD="${BUILD_CMD:-go build -o prometheus ./cmd/prometheus}"
 PORT="${PORT:-8081}"
 WORKER_HOME="${WORKER_HOME:-$HOME/brine-worker}"
-ACCOUNT="${BRINE_AZURE_ACCOUNT:-cigocache}"
-CONTAINER="${BRINE_GOCACHE_CONTAINER:-cimemo-test}"
+ACCOUNT="${BRINE_AZURE_ACCOUNT:?set BRINE_AZURE_ACCOUNT}"
+CONTAINER="${BRINE_GOCACHE_CONTAINER:?set BRINE_GOCACHE_CONTAINER}"
 
 # --- brine binary: build from this clone --------------------------------
 [ -f cmd/brine/main.go ] || die "run from inside the brine clone (cd ~/brine-repo or wherever you cloned it)"
